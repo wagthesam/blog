@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- /* Posts marked "grouped: true" go in one box with the text from content/_index.md. All others are listed above it. */ -}}
+{{ $posts := where site.RegularPages "Type" "posts" }}
+{{ $grouped := where $posts "Params.grouped" true }}
+{{ partial "feed.html" (dict "page" . "posts" ($posts | complement $grouped)) }}
+{{ if and $grouped (eq .Paginator.PageNumber 1) }}
+<section class="post-group">
+  {{ with .Content }}<div class="group-intro">{{ . }}</div>{{ end }}
+  {{ range $grouped }}{{ partial "feed-post.html" . }}{{ end }}
+</section>
+{{ end }}
+{{ end }}

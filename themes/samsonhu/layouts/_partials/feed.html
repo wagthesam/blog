@@ -1,0 +1,11 @@
+{{ $paginator := .page.Paginate .posts }}
+{{ range $paginator.Pages }}
+{{ partial "feed-post.html" . }}
+{{ end }}
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pagination" aria-label="Pages">
+  <span>{{ with $paginator.Prev }}<a href="{{ .URL }}" rel="prev">← Previous</a>{{ end }}</span>
+  <span class="page-number">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+  <span>{{ with $paginator.Next }}<a href="{{ .URL }}" rel="next">Next →</a>{{ end }}</span>
+</nav>
+{{ end }}

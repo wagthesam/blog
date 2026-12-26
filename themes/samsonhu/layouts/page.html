@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article>
+  <header class="article-head">
+    {{ if eq .Type "posts" }}{{ partial "meta.html" . }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+  </header>
+  <div class="content">
+    {{ .Content }}
+  </div>
+  {{ if eq .Type "posts" }}{{ partial "next-step.html" . }}{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,37 @@
+baseURL: https://writing.samsonhu.com/
+title: Samson Hu
+locale: en-us
+theme: samsonhu
+timeZone: America/Los_Angeles
+enableRobotsTXT: true
+
+# No tag or category pages
+disableKinds: [taxonomy, term]
+
+pagination:
+  pagerSize: 10
+
+markup:
+  highlight:
+    noClasses: false
+
+# The feed is at /index.xml, and also at /rss/ where the old Ghost blog had it
+outputFormats:
+  ghostfeed:
+    mediaType: application/rss+xml
+    path: rss
+    baseName: index
+outputs:
+  home: [html, rss, ghostfeed]
+  section: [html]
+
+params:
+  # Email address, scrambled so bots can't read it. The README says how to change it.
+  emailCode: bW9jLnVobm9zbWFzQG9sbGVo
+  description: Writing about tech and personal topics
+
+# Links shown at the right of the header
+menus:
+  main:
+    - name: About Me
+      url: https://www.samsonhu.com/

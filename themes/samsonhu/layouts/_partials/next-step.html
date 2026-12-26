@@ -1,0 +1,24 @@
+{{- /* Next older post, or the newest one after the oldest. */ -}}
+{{- $posts := (where site.RegularPages "Type" "posts").ByDate.Reverse -}}
+{{- $next := false -}}
+{{- $found := false -}}
+{{- range $posts -}}
+  {{- if and $found (not $next) }}{{ $next = . }}{{ end -}}
+  {{- if eq . $ }}{{ $found = true }}{{ end -}}
+{{- end -}}
+{{- if and (not $next) (gt (len $posts) 1) }}{{ $next = index $posts 0 }}{{ end -}}
+<aside class="next-step">
+  {{ with $next }}<p class="next-label">Read next</p>
+  <h2 class="next-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ partial "excerpt.html" . }}</p>{{ end }}
+  {{ with site.Params.emailCode }}<p class="next-email" hidden>Want to get in touch? <a href="#email">Email me</a>.</p>
+  <script>
+    // The address is only put together when someone uses the link, so bots reading the page don't get it.
+    (() => {
+      const line = document.querySelector('.next-email'), link = line.querySelector('a');
+      const reveal = () => { link.href = 'mailto:' + [...atob({{ . }})].reverse().join(''); };
+      for (const type of ['pointerover', 'pointerdown', 'focus', 'click']) link.addEventListener(type, reveal);
+      line.hidden = false;
+    })();
+  </script>{{ end }}
+</aside>

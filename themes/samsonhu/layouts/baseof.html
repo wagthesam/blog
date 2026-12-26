@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ if .IsPage }}{{ partial "excerpt.html" . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+  {{ partial "opengraph.html" . }}
+  {{ with partial "card.html" . }}<meta property="og:image" content="{{ .Permalink }}">
+  <meta property="og:image:width" content="{{ .Width }}">
+  <meta property="og:image:height" content="{{ .Height }}">
+  <meta property="og:image:alt" content="{{ $.Title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ .Permalink }}">{{ end }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}?v=2" sizes="32x32">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v=2">
+  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/style.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="{{ site.Home.RelPermalink }}"><img src="{{ "favicon.svg" | relURL }}?v=2" alt="" width="30" height="30">{{ site.Title }}</a>
+    {{ with site.Menus.main }}<nav class="site-nav">{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>{{ end }}
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-foot">{{ site.Title }} © {{ now.Year }}</footer>
+</body>
+</html>

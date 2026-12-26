@@ -1,0 +1,12 @@
+{{- /* Preview image for shared links: the post title with the site name, or just the site name. */ -}}
+{{- $font := resources.Get "fonts/inter-800.ttf" -}}
+{{- $title := site.Title -}}
+{{- $filters := slice -}}
+{{- if .IsPage -}}
+  {{- $title = .Title -}}
+  {{- $filters = $filters | append (images.Text site.Title (dict "font" $font "size" 36 "color" "#5f6368" "x" 156 "y" 512)) -}}
+{{- end -}}
+{{- $size := cond (gt (len $title) 70) 60 76 -}}
+{{- $filters = $filters | append (images.Text $title (dict "font" $font "size" $size "color" "#15171a" "x" 80 "y" 90 "linespacing" 14)) -}}
+{{- $name := cond .IsPage (path.Base .RelPermalink) "home" -}}
+{{- return (resources.Get "images/card.png" | images.Filter $filters | resources.Copy (printf "images/cards/%s.png" $name)) -}}
