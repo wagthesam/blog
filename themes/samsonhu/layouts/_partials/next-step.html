@@ -10,7 +10,7 @@
 <aside class="next-step">
   {{ with $next }}<p class="next-label">Read next</p>
   <h2 class="next-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  <p>{{ partial "excerpt.html" . }}</p>{{ end }}
+  <p>“{{ partial "excerpt.html" . }}”</p>{{ end }}
   {{ with site.Params.emailCode }}<p class="next-email" hidden>Want to get in touch? <a href="#email">Email me</a>.</p>
   <script>
     // The address is only put together when someone uses the link, so bots reading the page don't get it.
